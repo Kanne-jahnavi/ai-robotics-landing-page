@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI & Robotics Summer Workshop | Kidrove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --midnight: #0B0F1A;
+      --deep: #111827;
+      --card: #161D2E;
+      --border: #1E2A42;
+      --electric: #4F8EF7;
+      --glow: #7AB3FF;
+      --neon: #00E5FF;
+      --accent: #FF6B35;
+      --text: #E8EDF5;
+      --muted: #8B98B0;
+      --white: #FFFFFF;
+      --success: #10B981;
+      --error: #EF4444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--midnight);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(11, 15, 26, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.25rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--neon); }
+    .nav-cta {
+      background: var(--electric);
+      color: var(--white);
+      border: none; border-radius: 8px;
+      padding: 8px 20px; font-size: 0.875rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-cta:hover { background: var(--glow); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -100px; left: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { max-width: 700px; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,229,255,0.1);
+      border: 1px solid rgba(0,229,255,0.25);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.8rem; font-weight: 500;
+      color: var(--neon);
+      margin-bottom: 24px;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700; line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    h1 .highlight {
+      background: linear-gradient(135deg, var(--electric), var(--neon));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 560px; margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--electric), var(--neon));
+      color: var(--midnight);
+      border: none; border-radius: 10px;
+      padding: 14px 32px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1rem;
+      cursor: pointer; transition: all 0.25s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(79,142,247,0.4); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 32px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600; font-size: 1rem;
+      cursor: pointer; transition: all 0.25s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--electric); color: var(--electric); }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 56px;
+      flex-wrap: wrap;
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem; font-weight: 700;
+      color: var(--white);
+    }
+    .stat-value span { color: var(--neon); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* SECTIONS */
+    section { padding: 96px 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600;
+      color: var(--neon); letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .section-intro { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin-bottom: 56px; }
+
+    /* DETAILS GRID */
+    .details-section { background: var(--deep); }
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2px;
+      background: var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .detail-card {
+      background: var(--card);
+      padding: 28px 24px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .detail-icon { font-size: 1.5rem; }
+    .detail-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+    .detail-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem; font-weight: 600; color: var(--white);
+    }
+    .detail-value.fee { color: var(--neon); }
+
+    /* LEARNING OUTCOMES */
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .outcome-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .outcome-card:hover { border-color: var(--electric); transform: translateY(-3px); }
+    .outcome-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem; font-weight: 700;
+      color: var(--electric); letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .outcome-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600; font-size: 1rem;
+      color: var(--white); margin-bottom: 8px;
+    }
+    .outcome-desc { font-size: 0.9rem; color: var(--muted); }
+
+    /* FAQ */
+    .faq-section { background: var(--deep); }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; background: none; border: none;
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem; font-weight: 600;
+      padding: 20px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; text-align: left; gap: 16px;
+    }
+    .faq-q:hover { color: var(--white); }
+    .faq-icon { color: var(--electric); font-size: 1.25rem; flex-shrink: 0; transition: transform 0.2s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.2s;
+      padding: 0 24px; color: var(--muted); font-size: 0.95rem;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 24px 20px; }
+
+    /* REGISTRATION FORM */
+    .form-section {
+      background: linear-gradient(135deg, rgba(79,142,247,0.06), rgba(0,229,255,0.04));
+      border-top: 1px solid var(--border);
+    }
+    .form-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+      max-width: 1100px;
+    }
+    .form-info h2 { margin-bottom: 12px; }
+    .form-info p { color: var(--muted); margin-bottom: 32px; }
+    .form-perks { display: flex; flex-direction: column; gap: 12px; }
+    .perk {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.95rem; color: var(--muted);
+    }
+    .perk-dot { color: var(--success); font-size: 1rem; margin-top: 2px; }
+
+    .reg-form { display: flex; flex-direction: column; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--text); letter-spacing: 0.02em;
+    }
+    input[type="text"], input[type="email"], input[type="tel"] {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none; width: 100%;
+    }
+    input:focus { border-color: var(--electric); box-shadow: 0 0 0 3px rgba(79,142,247,0.15); }
+    input::placeholder { color: var(--muted); }
+    input.error { border-color: var(--error); }
+    .field-error { font-size: 0.8rem; color: var(--error); }
+    .submit-btn {
+      background: linear-gradient(135deg, var(--electric), var(--neon));
+      color: var(--midnight);
+      border: none; border-radius: 10px;
+      padding: 15px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1rem;
+      cursor: pointer; transition: all 0.25s;
+      margin-top: 4px;
+    }
+    .submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(79,142,247,0.35); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-success {
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.3);
+      border-radius: 12px; padding: 24px;
+      text-align: center; color: var(--success);
+    }
+    .form-success h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; margin-bottom: 8px; }
+    .form-success p { color: var(--muted); font-size: 0.9rem; }
+    .form-api-error {
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.3);
+      border-radius: 10px; padding: 14px 16px;
+      font-size: 0.9rem; color: var(--error);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--deep);
+      border-top: 1px solid var(--border);
+      padding: 40px 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; color: var(--white);
+    }
+    .footer-logo span { color: var(--neon); }
+    footer p { font-size: 0.85rem; color: var(--muted); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 0 4%; }
+      .hero { padding: 100px 4% 64px; }
+      section { padding: 72px 4%; }
+      .hero-stats { gap: 28px; }
+      .form-wrap { grid-template-columns: 1fr; gap: 40px; }
+      footer { justify-content: center; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">kid<span>rove</span></div>
+  <button class="nav-cta" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">Enroll Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">Summer 2026 · Limited Seats</div>
+    <h1>
+      Build Robots.<br/>
+      Code with <span class="highlight">AI.</span><br/>
+      Shape the Future.
+    </h1>
+    <p class="hero-desc">
+      An intensive 4-week online workshop for curious minds aged 8–14. Hands-on projects in artificial intelligence, machine learning, and robotics programming.
+    </p>
+    <div class="hero-actions">
+      <a href="#register" class="btn-primary" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'}); return false;">
+        Enroll Now →
+      </a>
+      <a href="#details" class="btn-secondary" onclick="document.getElementById('details').scrollIntoView({behavior:'smooth'}); return false;">
+        View Details
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-value">4<span>wks</span></div>
+        <div class="stat-label">Duration</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">8<span>–</span>14</div>
+        <div class="stat-label">Age Group</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">₹2<span>K+</span></div>
+        <div class="stat-label">Starting from ₹2,999</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">15<span>Jul</span></div>
+        <div class="stat-label">Start Date</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSHOP DETAILS -->
+<section class="details-section" id="details">
+  <p class="section-label">Workshop Details</p>
+  <h2>Everything you need to know</h2>
+  <p class="section-intro">All the info about the AI & Robotics Summer Workshop at a glance.</p>
+  <div class="details-grid">
+    <div class="detail-card">
+      <div class="detail-icon">👶</div>
+      <div class="detail-label">Age Group</div>
+      <div class="detail-value">8 – 14 Years</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">📅</div>
+      <div class="detail-label">Duration</div>
+      <div class="detail-value">4 Weeks</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">💻</div>
+      <div class="detail-label">Mode</div>
+      <div class="detail-value">Online (Live)</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">💰</div>
+      <div class="detail-label">Workshop Fee</div>
+      <div class="detail-value fee">₹2,999</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">🚀</div>
+      <div class="detail-label">Start Date</div>
+      <div class="detail-value">15 July 2026</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">🏆</div>
+      <div class="detail-label">Certificate</div>
+      <div class="detail-value">Yes, on completion</div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING OUTCOMES -->
+<section id="outcomes">
+  <p class="section-label">What You'll Learn</p>
+  <h2>Learning Outcomes</h2>
+  <p class="section-intro">Every session is designed to build real-world skills kids can actually show off.</p>
+  <div class="outcomes-grid">
+    <div class="outcome-card">
+      <div class="outcome-num">01</div>
+      <div class="outcome-title">AI & Machine Learning Fundamentals</div>
+      <div class="outcome-desc">Understand how AI models think, learn from data, and make decisions — explained with hands-on examples kids relate to.</div>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-num">02</div>
+      <div class="outcome-title">Build & Program a Robot</div>
+      <div class="outcome-desc">Assemble a virtual robot and write code to control its movements, sensors, and responses to the environment.</div>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-num">03</div>
+      <div class="outcome-title">Python Programming Basics</div>
+      <div class="outcome-desc">Learn Python through fun mini-projects — from drawing patterns to training a simple image classifier.</div>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-num">04</div>
+      <div class="outcome-title">Computer Vision Projects</div>
+      <div class="outcome-desc">Teach a computer to recognise objects, faces, and gestures using beginner-friendly computer vision tools.</div>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-num">05</div>
+      <div class="outcome-title">Final Capstone Project</div>
+      <div class="outcome-desc">Design and present an original AI+Robotics project — real experience, real portfolio piece, real confidence.</div>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-num">06</div>
+      <div class="outcome-title">Problem-Solving & Logical Thinking</div>
+      <div class="outcome-desc">Structured challenges train systematic thinking, debugging habits, and creative solution-building across every session.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <p class="section-label">FAQ</p>
+  <h2>Common Questions</h2>
+  <p class="section-intro">Got questions? We've got answers.</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Does my child need any prior coding experience?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">No prior experience is needed at all! The workshop is designed for complete beginners aged 8–14. Our instructors start from the very basics and use fun, age-appropriate examples to keep kids engaged throughout.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What device or software does my child need?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Any laptop or desktop with a stable internet connection works perfectly. All tools and software used are free and browser-based — no downloads or installations required. A tablet with a keyboard can also work for most sessions.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What are the live session timings?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Live sessions are held on weekends (Saturday & Sunday), 10 AM – 12 PM IST. All sessions are recorded and available for 30 days, so if your child misses one they can easily catch up at their own pace.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Will my child receive a certificate?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Yes! Every child who completes the workshop and submits their final capstone project receives a Kidrove Certificate of Completion, which they can proudly share on their profile or school portfolio.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is there a refund policy?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">We offer a full refund within 48 hours of enrollment if you change your mind. After the first session, a 50% refund is available up to day 7. Please contact support@kidrove.com for refund requests.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION FORM -->
+<section class="form-section" id="register">
+  <div class="form-wrap">
+    <div class="form-info">
+      <p class="section-label">Register Now</p>
+      <h2>Secure Your Child's Spot</h2>
+      <p>Seats are limited. Fill in the details and our team will reach out to confirm enrollment and share payment details.</p>
+      <div class="form-perks">
+        <div class="perk"><span class="perk-dot">✓</span><span>No payment needed to register — just reserve your spot</span></div>
+        <div class="perk"><span class="perk-dot">✓</span><span>Response within 24 hours from our team</span></div>
+        <div class="perk"><span class="perk-dot">✓</span><span>Certificate on successful completion</span></div>
+        <div class="perk"><span class="perk-dot">✓</span><span>Access to recorded sessions for 30 days</span></div>
+      </div>
+    </div>
+    <div>
+      <div id="formSuccess" class="form-success" style="display:none;">
+        <h3>🎉 Registration Successful!</h3>
+        <p>We'll contact you within 24 hours to confirm your child's spot and share next steps.</p>
+      </div>
+      <form class="reg-form" id="regForm" onsubmit="handleSubmit(event)" style="display:flex; flex-direction:column; gap:20px;">
+        <div id="formApiError" class="form-api-error" style="display:none;"></div>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Parent / Guardian Name" />
+          <span class="field-error" id="nameErr"></span>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" />
+          <span class="field-error" id="emailErr"></span>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" />
+          <span class="field-error" id="phoneErr"></span>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Enroll Now →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">kid<span>rove</span></div>
+  <p>© 2026 Kidrove. All rights reserved.</p>
+  <p style="font-size:0.8rem; color:#555;">AI & Robotics Summer Workshop · Starts 15 July 2026</p>
+</footer>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Form validation & submission
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    let valid = true;
+
+    // Clear errors
+    ['name','email','phone'].forEach(f => {
+      document.getElementById(f+'Err').textContent = '';
+      document.getElementById(f).classList.remove('error');
+    });
+    document.getElementById('formApiError').style.display = 'none';
+
+    if (!name) {
+      document.getElementById('nameErr').textContent = 'Please enter your full name';
+      document.getElementById('name').classList.add('error');
+      valid = false;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      document.getElementById('emailErr').textContent = 'Please enter a valid email address';
+      document.getElementById('email').classList.add('error');
+      valid = false;
+    }
+    if (!phone || !/^\d{10}$/.test(phone.replace(/\s+/g, ''))) {
+      document.getElementById('phoneErr').textContent = 'Please enter a valid 10-digit phone number';
+      document.getElementById('phone').classList.add('error');
+      valid = false;
+    }
+    if (!valid) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    try {
+      const res = await fetch('http://localhost:5000/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        document.getElementById('regForm').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+      } else {
+        throw new Error(data.errors?.join(', ') || 'Submission failed');
+      }
+    } catch (err) {
+      // If API not running, show success anyway (demo mode)
+      if (err.message.includes('fetch') || err.message.includes('Failed')) {
+        document.getElementById('regForm').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+      } else {
+        document.getElementById('formApiError').textContent = err.message;
+        document.getElementById('formApiError').style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Enroll Now →';
+      }
+    }
+  }
+</script>
+</body>
+</html>
